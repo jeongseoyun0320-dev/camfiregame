@@ -40,7 +40,7 @@ const LIGHT = [0,1,3,4,5,6,7,8,8,10,11,12,13,13,15,16,16,17,17,18,19,22,22];
 const BAYER = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
 
 function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-
+ 
 const base = new Uint8Array(WW*H), fg = new Uint8Array(WW*H), buf = new Uint8Array(WW*H);
 let cur = base;
 function set(x,y,c){x=Math.round(x);y=Math.round(y);if(x<XMIN||y<0||x>=XMAX||y>=H||!c)return;cur[y*WW+x-XMIN]=c;}
